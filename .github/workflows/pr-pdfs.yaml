@@ -6,7 +6,7 @@ on:
 
 jobs:
   LaTeX:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Run LaTeX
         uses: ./.github/actions/texlive
-        if:   ${{ env.changed }}
+        if: ${{ env.changed }}
         with:
           run1: make ${{ env.pdfs }}
           run2: -make -k OLD=$mergebase_sha NEW=HEAD ${{ env.diffs }}
